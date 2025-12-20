@@ -1,0 +1,18 @@
+<% content_for :title, "Showing post" %>
+
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <%= image_tag @post.image, width:"1920", height:"780" %>
+
+  <div class="text-amber-100 mt-5">
+    <h1 class="text-5xl font-bold ">
+      <%= @post.title %>
+    </h1>
+    <p class="text-2xl mt-5 ">
+      <%= @post.body %>
+    </p>
+  </div>
+</div>
