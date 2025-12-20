@@ -1,7 +1,9 @@
 <%= link_to post_path(post) do %>
   <div id="<%= dom_id post %>" class="transition delay-100 duration-300 ease-in-out hover:scale-105 mx-auto">
     <div class="bg-black w-full h-90 border border-default rounded-xl shadow-xs text-amber-50 dark:text-amber-50">
-      <%= image_tag(post.image, class:"rounded-t-xl w-full h-56 object-cover", alt:"image") %>
+      <% if post.image.attached? %>
+         <%= image_tag(post.image, class:"rounded-t-xl w-full h-56 object-cover", alt:"image") %>
+      <% end %>
       <div class="p-6 text-center">
         <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading"><%= post.title %></h5>
       </div>
