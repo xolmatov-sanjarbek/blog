@@ -1,5 +1,7 @@
 <% content_for :title, "New post" %>
-
+<% content_for :head do %>
+  <meta name="turbo-cache-control" content="no-cache">
+<% end %>
 <div class="md:w-2/3 w-full flex justify-center">
 
   <div class="border dark:border-amber-100 rounded-2xl p-5 min-w-2xl">
