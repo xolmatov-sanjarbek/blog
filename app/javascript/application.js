@@ -99,3 +99,15 @@ document.addEventListener('turbo:load', function() {
     themeToggleBtn.addEventListener('click', handleThemeToggle);
   }
 });
+
+document.addEventListener('click', function(e) {
+  // Stop propagation for author links
+  if (e.target.closest('a')) return;
+  
+  // Navigate card when clicking anywhere else on it
+  const card = e.target.closest('[data-post-url]');
+  if (card) {
+    window.location.href = card.dataset.postUrl;
+  }
+});
+
