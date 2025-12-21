@@ -4,7 +4,7 @@
 <% end %>
 <div class="md:w-2/3 w-full flex justify-center">
 
-  <div class="border dark:border-amber-100 rounded-2xl p-5 min-w-2xl">
+  <div class="border dark:border-amber-100 rounded-2xl p-5 min-w-sm md:min-w-md xl:min-w-2xl dark:bg-stone-700">
     <h1 class="font-bold text-4xl dark:text-amber-50">New post</h1>
     <%= render "form", post: @post %>
     <%= link_to "Back to posts", posts_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>

@@ -10,10 +10,12 @@
     <%= link_to "New post", new_post_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
-  <div id="posts" class="min-w-full grid grid-cols-3 gap-4 mt-10">
+  <div id="posts" class="min-w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-10">
     <% if @posts.any? %>
       <% @posts.reverse.each do |post| %>
+        <div class="min-h-4xl">
           <%= render post %>
+        </div>  
       <% end %>
     <% else %>
       <div class="col-span-3 grid grid-cols-subgrid gap-4">

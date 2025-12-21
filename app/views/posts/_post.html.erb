@@ -6,8 +6,8 @@
     <% if post.image.attached? %>
        <%= image_tag post.image, class:"rounded-t-xl w-full h-56 object-cover", alt:"image" %>
     <% end %>
-    <div class="p-3 text-center">
-      <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading"><%= post.title %></h5>
+    <div class="p-5 text-center">
+      <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading h-16 line-clamp-2"><%= post.title %></h5>
     </div>
     <div class="flex items-center justify-between px-3 pb-3">
       <span class="text-sm text-gray-500 dark:text-gray-400">
