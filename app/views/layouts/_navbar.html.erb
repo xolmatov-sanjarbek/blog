@@ -8,9 +8,9 @@
       <button type="button" class="flex text-sm bg-neutral-primary rounded-full md:me-0 focus:ring-4 focus:ring-neutral-tertiary" id="user-menu-button" aria-expanded="false" data-dropdown-toggle="user-dropdown" data-dropdown-placement="bottom">
         <span class="sr-only">Open user menu</span>
         <% if Current.user && Current.user.image.attached? %>
-          <%= image_tag Current.user.image, width:"48", height:"48", class:"rounded-full", alt:"user photo" %>
+          <%= image_tag(Current.user.image, width:"48", height:"48", class:"rounded-full", alt:"user photo") %>
         <% else %>
-            <%= image_tag "user.png", width:"36", height:"36", class:"rounded-full", alt:"user photo" %>
+          <%= image_tag("user.png", width:"36", height:"36", class:"rounded-full", alt:"user photo") %>
         <% end %>
       </button>
       <button id="theme-toggle" type="button" class="text-gray-500 ml-5 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
@@ -27,8 +27,16 @@
       <!-- Dropdown menu -->
       <div class="z-50 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44" id="user-dropdown">
         <div class="px-4 py-3 text-sm border-b border-default">
-          <span class="block text-heading font-medium">Joseph McFall</span>
-          <span class="block text-body truncate">name@flowbite.com</span>
+          <span class="block text-heading font-medium">
+            <% if Current.user %>
+              <%= Current.user.username %>
+            <% end %>
+          </span>
+          <span class="block text-body truncate">
+            <% if Current.user %>
+              <%= Current.user.email_address %>
+            <% end %>
+          </span>
         </div>
         <ul class="p-2 text-sm text-body font-medium" aria-labelledby="user-menu-button">
           <% if Current.user %>

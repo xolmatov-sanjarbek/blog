@@ -17,6 +17,6 @@ class SignUpsController < ApplicationController
 
   private
     def sign_up_params
-      params.expect(user: [ :username, :email_address, :password ])
+      params.expect(user: [ :username, :email_address, :password, :image ])
     end
 end
